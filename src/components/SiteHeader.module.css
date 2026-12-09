@@ -25,8 +25,15 @@
   transform: none;
 }
 
+/* Menu aperto: fondo pieno e niente backdrop-filter. Un filtro (come una
+   trasformazione) rende l'header il riferimento dei figli position: fixed:
+   il pannello del menu, alto quanto lo schermo, resterebbe alto quanto
+   l'header e mostrerebbe solo la prima voce sopra la pagina. */
 .header[data-open] {
   background: var(--paper);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
 }
 
 .bar {
@@ -257,9 +264,9 @@
 }
 
 /* Home: finché il lago copre lo schermo l'header è chiaro e trasparente.
-   L'attributo data-uncover lo mette il mosaico quando la visuale si allontana. */
+   L'attributo data-pano-open sull'<html> lo mette il mosaico quando la visuale si allontana. */
 @media (prefers-reduced-motion: no-preference) {
-  :global(html.js:has([data-panorama]:not([data-uncover]))) .header:not([data-open]) {
+  :global(html.js:has([data-panorama]):not([data-pano-open])) .header:not([data-open]) {
     --ink: var(--white);
     --ink-soft: rgb(255 255 255 / 0.8);
     --line-strong: rgb(255 255 255 / 0.55);
@@ -271,8 +278,8 @@
     backdrop-filter: none;
   }
 
-  :global(html.js:has([data-panorama]:not([data-uncover]))) .header:not([data-open]) .cta,
-  :global(html.js:has([data-panorama]:not([data-uncover]))) .header:not([data-open]) .toggleIcon {
+  :global(html.js:has([data-panorama]):not([data-pano-open])) .header:not([data-open]) .cta,
+  :global(html.js:has([data-panorama]):not([data-pano-open])) .header:not([data-open]) .toggleIcon {
     --paper: var(--obsidian);
     --on-dark: var(--obsidian);
   }

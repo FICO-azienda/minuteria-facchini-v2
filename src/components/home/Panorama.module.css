@@ -205,14 +205,15 @@
 /* ---------- Animazione allo scroll ---------- */
 @media (prefers-reduced-motion: no-preference) {
   :global(html.js) .panorama {
-    height: 330svh;
+    /* Lunghezza della corsa: PANORAMA.distance in panorama.config.ts */
+    height: var(--pano-h, 280svh);
     padding: 0;
   }
 
   /* Sul telefono la corsa è più corta: lo zoom non diventa uno scroll infinito */
   @media (max-width: 640px) {
     :global(html.js) .panorama {
-      height: 270svh;
+      height: var(--pano-h-phone, 250svh);
     }
   }
 

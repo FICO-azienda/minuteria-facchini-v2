@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Picture, type ImageId } from "@/components/Picture";
 import { Dimension } from "@/components/ui/Dimension";
+import { PANORAMA, panoramaFrame } from "./panorama.config";
 import { PanoramaScroll } from "./PanoramaScroll";
 import styles from "./Panorama.module.css";
 
@@ -22,16 +23,23 @@ const ring: Tile[] = [
   { id: "settori/industria", label: "Industria", href: "/settori/#altre-applicazioni" },
 ];
 
-// Calcola la scala iniziale prima del primo disegno, così la pagina si apre
-// già sul lago a tutto schermo (niente salto quando parte React). Il valore
-// va in un <style> nel <head> e non sul mosaico, per non toccare il markup
-// che React idrata.
-const bootScript = `(function(){try{
-var r=document.documentElement;if(!r.classList.contains('js')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-var m=document.querySelector('[data-mosaic]'),c=m&&m.querySelector('[data-center]');if(!c)return;
-var s=Math.max(innerWidth/c.offsetWidth,innerHeight/c.offsetHeight)*1.002;
-var st=document.createElement('style');st.textContent='[data-mosaic]{--s:'+s+';--e:0;--zi:1.18;--label-o:0}';document.head.appendChild(st);
-}catch(e){}})();`;
+// Porta la pagina già nello stato giusto prima del primo disegno, anche
+// dopo un ricaricamento o un «indietro» a metà corsa: lo stato si calcola con
+// la stessa funzione dell'animazione (panoramaFrame) e dagli stessi numeri
+// (PANORAMA). Va in un <style> nel <head> e non sul mosaico, per non toccare
+// il markup che React idrata; il listener resta fino a quando PanoramaScroll
+// prende il comando (window.__panoramaBoot).
+const bootScript = `(function(frame,c){try{
+var d=document,r=d.documentElement;if(!r.classList.contains('js')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var sec=d.querySelector('[data-panorama]'),st=sec&&sec.querySelector('[data-stage]'),ct=sec&&sec.querySelector('[data-center]');if(!ct)return;
+var tag=d.createElement('style');d.head.appendChild(tag);
+function apply(){var W=st.clientWidth,H=st.clientHeight,tw=ct.offsetWidth,th=ct.offsetHeight;if(!tw||!th)return;
+var s0=Math.max(W/tw,H/th)*c.overscan,top=sec.getBoundingClientRect().top+window.scrollY,travel=Math.max(1,sec.offsetHeight-H);
+var p=Math.min(1,Math.max(0,(window.scrollY-top)/travel)),f=frame(p,s0,c);
+tag.textContent='[data-mosaic]{--s:'+f.s+';--e:'+f.e+';--zi:'+f.zi+';--label-o:'+f.labels+'}[data-panorama] [data-cover]{opacity:'+f.cover+'}';
+if(f.s*tw>=W-1&&f.s*th>=H-1)r.removeAttribute('data-pano-open');else r.setAttribute('data-pano-open','')}
+apply();window.addEventListener('scroll',apply,{passive:true});window.__panoramaBoot={apply:apply,tag:tag};
+}catch(e){}})(${panoramaFrame.toString()},${JSON.stringify(PANORAMA)});`;
 
 export function Panorama() {
   const before = ring.slice(0, 4);
@@ -47,8 +55,16 @@ export function Panorama() {
   );
 
   return (
-    <section className={styles.panorama} data-panorama aria-labelledby="hero-title">
-      <div className={styles.stage}>
+    <section
+      className={styles.panorama}
+      data-panorama
+      aria-labelledby="hero-title"
+      style={{
+        ["--pano-h" as string]: `${PANORAMA.distance.desktop * 100}svh`,
+        ["--pano-h-phone" as string]: `${PANORAMA.distance.phone * 100}svh`,
+      }}
+    >
+      <div className={styles.stage} data-stage>
         <div className={styles.cover} data-cover>
           <p className={`label ${styles.coverMeta}`}>Minuteria Facchini · Olginate, Lecco</p>
           <h1 id="hero-title" className={`display ${styles.title}`}>
