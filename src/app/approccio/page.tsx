@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { pageMeta } from "@/lib/meta";
 import { PageHero } from "@/components/layout/PageHero";
 import { ProcessDrawing } from "@/components/approccio/ProcessDrawing";
+import { Process3D } from "@/components/approccio/Process3D";
 import { ProcessScroll } from "@/components/approccio/ProcessScroll";
 import { Button } from "@/components/ui/Button";
 import { CtaBand } from "@/components/ui/CtaBand";
@@ -81,6 +82,7 @@ export default function ApproccioPage() {
           </div>
           <div className={styles.stageDrawing}>
             <ProcessDrawing uid="stage" />
+            <Process3D stageId="process-stage" />
           </div>
           <div className={styles.stageFoot}>
             <ol className={styles.progress} role="list">

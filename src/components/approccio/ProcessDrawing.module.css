@@ -1,8 +1,13 @@
 /*
- * Stato di base = disegno completo (fase 4). Gli stati 1–3 tolgono strati.
- * Così senza JavaScript, o se lo stato non è impostato, si vede il pezzo finito.
+ * Il disegno è una funzione di --p (0–4), la stessa timeline per ogni elemento:
+ * ogni tratto ha la sua finestra (--a inizio, --d durata) e ne ricava quanto
+ * è tracciato (--t, da 0 a 1). Lo scroll scrive --pp sul pannello
+ * (ProcessScroll); senza JavaScript, o fuori dal pannello, il disegno è
+ * finito (--p = 4). Le figure mobili fissano --p al termine della loro fase.
+ * Niente transizioni: è lo scroll a muovere, così avanti e indietro è lo stesso.
  */
 .svg {
+  --p: var(--pp, 4);
   display: block;
   width: 100%;
   height: 100%;
@@ -10,8 +15,32 @@
   overflow: visible;
 }
 
-.svg path {
+/* I tratti visibili restano sottili a qualunque scala; le maschere no */
+.svg path:not(.mk) {
   vector-effect: non-scaling-stroke;
+}
+
+/* Maschera che traccia un contorno: un tratto largo che avanza lungo il percorso */
+.mk {
+  --t: clamp(0, calc((var(--p) - var(--a, 0)) / var(--d, 1)), 1);
+  fill: none;
+  stroke: #fff;
+  stroke-width: 7;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: calc(1 - var(--t));
+}
+
+/* Elemento che compare per dissolvenza nella sua finestra */
+.fade,
+.construct .point,
+.revMarkG {
+  --t: clamp(0, calc((var(--p) - var(--a, 0)) / var(--d, 1)), 1);
+  opacity: var(--t);
+}
+
+/* 01 · linee guida: restano, ma cedono il passo man mano che il pezzo prende forma */
+.construct {
+  opacity: calc(0.6 - 0.46 * clamp(0, calc((var(--p) - 1) / 2), 1));
 }
 
 .construct path {
@@ -24,22 +53,48 @@
   stroke: var(--accent);
 }
 
-.side path {
+/* 03 · volume: lo spessore cresce da zero, con partenza e arrivo morbidi */
+.side {
+  --e: clamp(0, calc((var(--p) - 2) / 0.9), 1);
+  --x: calc(var(--e) * var(--e) * (3 - 2 * var(--e)));
+  transform: translate(0, calc(var(--x) * 16px));
+  opacity: clamp(0, calc((var(--p) - 2) * 8), 1);
+}
+
+.copy {
+  transform: translate(0, calc(var(--x) * var(--f) * -16px));
+}
+
+.side .fill {
   fill: var(--titanium);
+  stroke: none;
+}
+
+/* La piastra di fondo porta il tratteggio di sezione: se ne vede solo il fianco */
+.side .base {
   stroke: var(--ink);
   stroke-width: var(--stroke);
 }
 
-.side .fill {
-  stroke: none;
-}
-
 .side .wall {
   fill: none;
+  stroke: var(--ink);
+  stroke-width: var(--stroke);
 }
 
-.side {
-  transform: translate(0, var(--t));
+.hatchBg {
+  fill: var(--titanium);
+}
+
+.hatchLine {
+  stroke: var(--ink);
+  stroke-opacity: 0.32;
+  stroke-width: 0.7;
+}
+
+.top {
+  --t: clamp(0, calc((var(--p) - 2) / 0.8), 1);
+  opacity: var(--t);
 }
 
 .top path {
@@ -58,9 +113,60 @@
   stop-color: var(--ice);
 }
 
+/* 04 · scansione di controllo: una fascia fredda che attraversa la superficie una volta */
+.scan {
+  --t: clamp(0, calc((var(--p) - 3) / 0.9), 1);
+}
+
+.scanBand {
+  transform: translateX(calc(-130px + var(--t) * 300px));
+}
+
+.scanA {
+  stop-color: var(--accent);
+  stop-opacity: 0;
+}
+
+.scanB {
+  stop-color: var(--accent);
+  stop-opacity: 0.12;
+}
+
+.scanC {
+  stop-color: var(--accent);
+  stop-opacity: 0.3;
+}
+
+.scanLine {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: var(--stroke);
+  opacity: 0.9;
+}
+
+/* 01–02 · contorno, fori e asole */
 .lines path {
   fill: none;
   stroke: var(--ink);
+  stroke-width: var(--stroke);
+}
+
+/* 02 · assi di simmetria (tratto e punto), che nel volume passano in secondo piano */
+.axes path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: var(--stroke);
+  stroke-dasharray: 10 3 2 3;
+}
+
+.axes {
+  opacity: calc(0.8 - 0.55 * clamp(0, calc(var(--p) - 2), 1));
+}
+
+/* 04 · filettatura del foro e smusso */
+.thread path {
+  fill: none;
+  stroke: var(--ink-soft);
   stroke-width: var(--stroke);
 }
 
@@ -69,6 +175,11 @@
   stroke: var(--ink);
   stroke-width: var(--stroke);
   opacity: 0.35;
+}
+
+/* 02 · quote: piene nel disegno, discrete quando c'è la materia, di nuovo nette alla revisione */
+.dims {
+  opacity: calc(1 - 0.7 * clamp(0, calc(var(--p) - 2), 1) + 0.7 * clamp(0, calc(var(--p) - 3), 1));
 }
 
 .dims path {
@@ -89,7 +200,8 @@
   fill: var(--ink-soft);
 }
 
-.rev .revShape {
+/* 04 · revisione */
+.revShape {
   fill: none;
   stroke: var(--accent);
   stroke-width: var(--stroke-mark);
@@ -101,106 +213,43 @@
   stroke-width: var(--stroke);
 }
 
+.revMarkG {
+  transform-box: fill-box;
+  transform-origin: 50% 70%;
+  transform: scale(calc(0.6 + 0.4 * var(--t)));
+}
+
 .revMark {
   fill: var(--paper);
   stroke: var(--accent);
   stroke-width: var(--stroke);
 }
 
-.rev .revText {
+.revMarkG .revText {
   font-size: 10px;
   fill: var(--accent);
 }
 
-.construct {
-  opacity: 0.14;
+/* Foglio: segni agli angoli e voce di revisione */
+.sheet path {
+  fill: none;
+  stroke: var(--ink-soft);
+  stroke-width: var(--stroke);
+  opacity: 0.55;
 }
 
-/* ---------- Stati ---------- */
-
-/* 03 · Realizzare: il volume c'è, i dettagli non ancora */
-[data-step="3"] .construct {
-  opacity: 0.18;
+.sheetText {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  fill: var(--ink-soft);
 }
 
-[data-step="3"] .dims {
-  opacity: 0.3;
+.revNew {
+  fill: var(--accent);
 }
 
-[data-step="3"] .chamfer,
-[data-step="3"] .rev {
-  opacity: 0;
-}
-
-/* 02 · Progettare: disegno completo e quotato, ancora senza materia */
-[data-step="2"] .construct {
-  opacity: 0.45;
-}
-
-[data-step="1"] .side,
-[data-step="2"] .side {
-  opacity: 0;
-  transform: translate(0, 0);
-}
-
-[data-step="1"] .top,
-[data-step="2"] .top,
-[data-step="1"] .chamfer,
-[data-step="2"] .chamfer,
-[data-step="1"] .rev,
-[data-step="2"] .rev {
-  opacity: 0;
-}
-
-/* 01 · Ascoltare: linee guida, punti, un contorno appena iniziato */
-[data-step="1"] .construct {
-  opacity: 0.6;
-}
-
-[data-step="1"] .edge,
-[data-step="1"] .feature {
-  opacity: 0;
-}
-
-[data-step="1"] .dims {
-  opacity: 0;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .construct,
-  .top,
-  .chamfer,
-  .dims,
-  .rev {
-    transition: opacity 700ms ease;
-  }
-
-  .side {
-    transition:
-      opacity 600ms ease,
-      transform 900ms var(--ease-out);
-  }
-
-  /* Il contorno si chiude tratto per tratto, poi arrivano le lavorazioni */
-  .edge,
-  .feature {
-    transition: opacity 450ms ease;
-    transition-delay: calc(var(--i) * 60ms);
-  }
-
-  [data-step="1"] .edge,
-  [data-step="1"] .feature {
-    transition-delay: 0ms;
-  }
-
-  /* La materia arriva dopo che il disegno si è chiuso */
-  [data-step="3"] .top,
-  [data-step="3"] .side {
-    transition-delay: 150ms;
-  }
-
-  [data-step="4"] .chamfer,
-  [data-step="4"] .rev {
-    transition-delay: 200ms;
-  }
+.revOld {
+  --t: clamp(0, calc((var(--p) - var(--a, 0)) / var(--d, 1)), 1);
+  opacity: calc(1 - var(--t));
 }

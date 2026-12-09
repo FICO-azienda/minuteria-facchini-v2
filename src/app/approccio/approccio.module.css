@@ -80,6 +80,7 @@
 }
 
 .stageDrawing {
+  position: relative;
   min-height: 0;
   display: grid;
   place-items: center;
@@ -95,7 +96,16 @@
   gap: 12px;
 }
 
-/* Avanzamento: quattro tratti, pieni fino alla fase attiva */
+/* Quando il browser sa disegnarlo, il pezzo è in 3D: il disegno piano cede il posto */
+.stage[data-gl="on"] .stageDrawing > svg {
+  visibility: hidden;
+}
+
+.stage[data-gl="on"] [data-plate] {
+  visibility: visible;
+}
+
+/* Avanzamento: quattro tratti che si riempiono con il disegno (--pp, 0–4) */
 .progress {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -103,16 +113,35 @@
 }
 
 .progress li {
+  position: relative;
   height: var(--stroke-mark);
   background: var(--line);
+  overflow: hidden;
 }
 
-.stage:not([data-step]) .progress li,
-.stage[data-step="1"] .progress li:nth-child(-n + 1),
-.stage[data-step="2"] .progress li:nth-child(-n + 2),
-.stage[data-step="3"] .progress li:nth-child(-n + 3),
-.stage[data-step="4"] .progress li:nth-child(-n + 4) {
+.progress li::after {
+  content: "";
+  position: absolute;
+  inset: 0;
   background: var(--accent);
+  transform-origin: 0 50%;
+  transform: scaleX(clamp(0, calc(var(--pp, 4) - var(--i)), 1));
+}
+
+.progress li:nth-child(1) {
+  --i: 0;
+}
+
+.progress li:nth-child(2) {
+  --i: 1;
+}
+
+.progress li:nth-child(3) {
+  --i: 2;
+}
+
+.progress li:nth-child(4) {
+  --i: 3;
 }
 
 .stageNote {
@@ -190,9 +219,6 @@
       transform 700ms var(--ease-out);
   }
 
-  .progress li {
-    transition: background-color 500ms ease;
-  }
 }
 
 .sheetSection {
@@ -354,6 +380,32 @@
   .phaseFig figcaption {
     color: var(--ink-soft);
     font-size: var(--fs-micro);
+  }
+}
+
+/* Mobile con il 3D: il pezzo resta fermo in alto, il testo scorre sotto */
+@media (max-width: 900px) {
+  .stage[data-gl="on"] {
+    --stage-h: 38svh;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 8px;
+    position: sticky;
+    top: var(--header-h);
+    z-index: 4;
+    height: var(--stage-h);
+    padding: 6px 0 8px;
+    background: var(--paper);
+    border-bottom: var(--stroke) solid var(--line-strong);
+  }
+
+  .stage[data-gl="on"] .stageNums,
+  .stage[data-gl="on"] .stageNote {
+    display: none;
+  }
+
+  .stage[data-gl="on"] ~ .steps .phaseFig {
+    display: none;
   }
 }
 
