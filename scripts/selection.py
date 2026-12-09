@@ -57,6 +57,11 @@ items = [
    "Manichette antincendio arrotolate con i raccordi metallici", "50% 50%"),
   ("settori/difesa", "stock/masters/stock_hands-caliper-measuring-metal_pexels-3621231.jpg", S,
    "Mani che controllano la misura di un pezzo metallico con il calibro", "50% 50%"),
+  # Pagina Settori (revisione 8/12/2026): scene con foto scelte per la pagina
+  ("settori/pista-battuta", "stock/masters/stock_groomed-slope-corduroy-lift-pylon_unsplash-xZyeRwQGKk4.jpg", S,
+   "Una pista da sci appena battuta, con le righe del gatto delle nevi e un pilone di risalita sfocato sul pendio", "30% 55%"),
+  ("settori/moschettoni", "stock/masters/stock_climbing-carabiners-rope-granite_unsplash-1n08psrrdlM.jpg", S,
+   "Moschettoni in lega leggera agganciati a una corda su una parete di granito", "50% 70%"),
   # Mosaico della home (revisione 1/12/2026)
   ("settori/vigili-del-fuoco", "stock/masters/stock_firefighters-hose-night-fire_unsplash-RZbqJzwb_74.jpg", S,
    "Due vigili del fuoco con autorespiratore e casco manovrano una lancia antincendio dentro un edificio in fiamme", "35% 55%"),

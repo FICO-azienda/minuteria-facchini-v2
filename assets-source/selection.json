@@ -261,6 +261,30 @@
     }
   },
   {
+    "id": "settori/pista-battuta",
+    "src": "stock/masters/stock_groomed-slope-corduroy-lift-pylon_unsplash-xZyeRwQGKk4.jpg",
+    "alt": "Una pista da sci appena battuta, con le righe del gatto delle nevi e un pilone di risalita sfocato sul pendio",
+    "origin": "illustrativa",
+    "focus": "30% 55%",
+    "credit": "Valentin Kremer su Unsplash · Licenza Unsplash",
+    "sourceUrl": "https://unsplash.com/photos/xZyeRwQGKk4",
+    "grade": {
+      "saturation": 0.86
+    }
+  },
+  {
+    "id": "settori/moschettoni",
+    "src": "stock/masters/stock_climbing-carabiners-rope-granite_unsplash-1n08psrrdlM.jpg",
+    "alt": "Moschettoni in lega leggera agganciati a una corda su una parete di granito",
+    "origin": "illustrativa",
+    "focus": "50% 70%",
+    "credit": "Pavitra Baxi su Unsplash · Licenza Unsplash",
+    "sourceUrl": "https://unsplash.com/photos/1n08psrrdlM",
+    "grade": {
+      "saturation": 0.86
+    }
+  },
+  {
     "id": "settori/vigili-del-fuoco",
     "src": "stock/masters/stock_firefighters-hose-night-fire_unsplash-RZbqJzwb_74.jpg",
     "alt": "Due vigili del fuoco con autorespiratore e casco manovrano una lancia antincendio dentro un edificio in fiamme",

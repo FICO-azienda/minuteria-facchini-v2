@@ -3,11 +3,12 @@ import type { ImageId } from "@/components/Picture";
 /**
  * Pagina Settori — contenitori fotografici.
  *
- * Le fotografie definitive NON sono ancora scelte: ogni scena è un
- * contenitore con un identificativo (slot). Finché `image` è vuoto la pagina
- * mostra un segnaposto neutro con il nome dello slot.
+ * Ogni scena è un contenitore con un identificativo (slot). Le foto sono
+ * illustrative (stock con licenza verificata, vedi assets-source/stock/CREDITS.md)
+ * e la pagina le dichiara tali con l'etichetta di provenienza. Finché `image`
+ * è vuoto la pagina mostra un segnaposto neutro con il nome dello slot.
  *
- * Per inserire una foto: aggiungerla con `npm run images` (scripts/optimize-images.mjs: così
+ * Per cambiare una foto: aggiungerla con `npm run images` (scripts/optimize-images.mjs: così
  * compare in images.generated.json con alt, origine e crediti), poi
  * indicarne l'id in `image`. `focus` regola il ritaglio (object-position),
  * `ratio` e `ratioMobile` le proporzioni del contenitore.
@@ -37,6 +38,8 @@ export const scenes: SceneSlot[] = [
     layout: "full",
     ratio: "21 / 9",
     ratioMobile: "4 / 5",
+    image: "settori/subacquea",
+    focus: "40% 45%",
   },
   {
     slot: "SETTORI_SCENA_02",
@@ -45,6 +48,8 @@ export const scenes: SceneSlot[] = [
     layout: "framed",
     ratio: "4 / 3",
     ratioMobile: "4 / 3",
+    image: "settori/pista-battuta",
+    focus: "30% 55%",
   },
   {
     slot: "SETTORI_SCENA_03",
@@ -53,6 +58,8 @@ export const scenes: SceneSlot[] = [
     layout: "close",
     ratio: "3 / 4",
     ratioMobile: "4 / 5",
+    image: "settori/moschettoni",
+    focus: "50% 70%",
   },
   {
     slot: "SETTORI_SCENA_04",
@@ -61,6 +68,8 @@ export const scenes: SceneSlot[] = [
     layout: "wide",
     ratio: "16 / 9",
     ratioMobile: "4 / 3",
+    image: "settori/esercito",
+    focus: "50% 50%",
   },
   {
     slot: "SETTORI_SCENA_05",
@@ -69,6 +78,8 @@ export const scenes: SceneSlot[] = [
     layout: "close",
     ratio: "1 / 1",
     ratioMobile: "1 / 1",
+    image: "settori/cererie",
+    focus: "50% 65%",
   },
   {
     slot: "SETTORI_SCENA_06",
@@ -77,6 +88,8 @@ export const scenes: SceneSlot[] = [
     layout: "full",
     ratio: "16 / 9",
     ratioMobile: "4 / 5",
+    image: "settori/industria",
+    focus: "50% 50%",
   },
 ];
 
@@ -85,6 +98,8 @@ export const macro: Omit<SceneSlot, "anchor" | "ambito" | "layout"> = {
   slot: "SETTORI_COMPONENTE_MACRO",
   ratio: "1 / 1",
   ratioMobile: "1 / 1",
+  image: "lavorazioni/commissione",
+  focus: "50% 50%",
 };
 
 /** Che cosa si valuta nella personalizzazione: solo voci, nessun valore */

@@ -369,6 +369,40 @@
     "sourceUrl": "https://www.pexels.com/photo/3621231/",
     "focus": "50% 50%"
   },
+  "settori/pista-battuta": {
+    "width": 3200,
+    "height": 1801,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2400
+    ],
+    "color": "rgb(248 248 248)",
+    "alt": "Una pista da sci appena battuta, con le righe del gatto delle nevi e un pilone di risalita sfocato sul pendio",
+    "origin": "illustrativa",
+    "credit": "Valentin Kremer su Unsplash · Licenza Unsplash",
+    "sourceUrl": "https://unsplash.com/photos/xZyeRwQGKk4",
+    "focus": "30% 55%"
+  },
+  "settori/moschettoni": {
+    "width": 3200,
+    "height": 5687,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2400
+    ],
+    "color": "rgb(104 88 72)",
+    "alt": "Moschettoni in lega leggera agganciati a una corda su una parete di granito",
+    "origin": "illustrativa",
+    "credit": "Pavitra Baxi su Unsplash · Licenza Unsplash",
+    "sourceUrl": "https://unsplash.com/photos/1n08psrrdlM",
+    "focus": "50% 70%"
+  },
   "settori/vigili-del-fuoco": {
     "width": 2400,
     "height": 1600,
