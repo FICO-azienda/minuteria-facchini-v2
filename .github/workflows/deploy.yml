@@ -18,8 +18,6 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      NEXT_PUBLIC_BASE_PATH: /minuteria-facchini
-      NEXT_PUBLIC_SITE_URL: https://fico-azienda.github.io/minuteria-facchini
       # Destinatario del modulo contatti su FormSubmit: indirizzo email oppure
       # l'alias che FormSubmit fornisce dopo l'attivazione.
       # Si imposta in Settings → Secrets and variables → Actions → Variables.
@@ -30,6 +28,14 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      # Percorso e indirizzo seguono il nome del repository, così il sito
+      # funziona sia in minuteria-facchini sia in una copia con altro nome.
+      - name: Percorso del sito
+        run: |
+          REPO="${GITHUB_REPOSITORY#*/}"
+          OWNER="$(echo "${GITHUB_REPOSITORY_OWNER}" | tr '[:upper:]' '[:lower:]')"
+          echo "NEXT_PUBLIC_BASE_PATH=/${REPO}" >> "$GITHUB_ENV"
+          echo "NEXT_PUBLIC_SITE_URL=https://${OWNER}.github.io/${REPO}" >> "$GITHUB_ENV"
       - run: npm ci
       - run: npm run build
       - uses: actions/configure-pages@v5
