@@ -1,0 +1,33 @@
+name: Build del sito
+
+# Costruisce il sito e lo rende scaricabile come artefatto del run, senza
+# bisogno di GitHub Pages: scaricato e decompresso, si apre con un server
+# statico (es. `npx serve .`). Il percorso è la radice, quindi funziona in locale.
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      NEXT_PUBLIC_BASE_PATH: ""
+      NEXT_PUBLIC_SITE_URL: http://localhost:3000
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck --if-present
+      - run: npm run lint --if-present
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sito-statico
+          path: out
+          retention-days: 30
